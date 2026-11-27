@@ -19,8 +19,18 @@
       </header>
       
       <!-- Visual Theme Picker -->
-      <div class="theme-picker" role="group" aria-label="Selector de tema (visual)">
-        <div class="theme-picker__swatches" data-theme-swatches>
+      <div class="theme-picker" role="group" aria-label="Selector de tema (visual)" data-theme-picker>
+        <button
+          type="button"
+          class="theme-picker__toggle"
+          data-theme-toggle
+          aria-expanded="true"
+          aria-controls="theme-swatches"
+        >
+          <span class="theme-picker__toggle-dot" aria-hidden="true"></span>
+          <span data-theme-toggle-label>Ocultar temas</span>
+        </button>
+        <div class="theme-picker__swatches" id="theme-swatches" data-theme-swatches>
           <label class="swatch swatch--teal">
             <input type="radio" name="theme" value="theme-teal" data-theme-option />
             <span class="swatch__preview" aria-hidden="true"></span>

@@ -272,10 +272,34 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("DOMContentLoaded", () => {
   const themeStorageKey = "calc-theme";
+  const themeCollapsedStorageKey = "calc-theme-picker-collapsed";
   const availableThemes = ["theme-teal","theme-rose","theme-amber","theme-violet","theme-sky"];
   const themeSelectEl = document.querySelector('[data-theme-select]');
   const metaThemeEl = document.querySelector('meta[name="theme-color"]');
   const swatchInputs = document.querySelectorAll('[data-theme-option]');
+  const themeToggleEl = document.querySelector('[data-theme-toggle]');
+  const themeToggleLabelEl = document.querySelector('[data-theme-toggle-label]');
+  const themeSwatchesEl = document.querySelector('[data-theme-swatches]');
+
+  function setThemePickerCollapsed(collapsed) {
+    if (!themeToggleEl || !themeSwatchesEl) return;
+    themeSwatchesEl.hidden = collapsed;
+    themeToggleEl.setAttribute("aria-expanded", String(!collapsed));
+    if (themeToggleLabelEl) {
+      themeToggleLabelEl.textContent = collapsed ? "Mostrar temas" : "Ocultar temas";
+    }
+  }
+
+  function initializeThemePickerToggle() {
+    if (!themeToggleEl || !themeSwatchesEl) return;
+    const savedCollapsed = localStorage.getItem(themeCollapsedStorageKey) === "true";
+    setThemePickerCollapsed(savedCollapsed);
+    themeToggleEl.addEventListener("click", () => {
+      const nextCollapsed = !themeSwatchesEl.hidden;
+      setThemePickerCollapsed(nextCollapsed);
+      localStorage.setItem(themeCollapsedStorageKey, String(nextCollapsed));
+    });
+  }
 
   function updateMetaThemeColor() {
     if (!metaThemeEl) return;
@@ -316,6 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (themeSelectEl) themeSelectEl.addEventListener("change", handleThemeChange);
   swatchInputs.forEach(input => input.addEventListener("change", handleThemeOptionChange));
   initializeTheme();
+  initializeThemePickerToggle();
 });
 
 updateDisplays();
